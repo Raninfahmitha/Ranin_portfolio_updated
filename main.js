@@ -101,10 +101,10 @@ $$("[data-copy]").forEach(b=>b.onclick=()=>{const o=b.textContent;
 $$(".cs-tabs").forEach(t=>{const k=t.dataset.p,b=[...t.children],p=$$('.cs-panel[data-p="'+k+'"]');
  b.forEach((x,i)=>x.onclick=()=>b.forEach((y,j)=>{y.setAttribute("aria-selected",i===j);p[j].classList.toggle("on",i===j)}))});
 
-/* ===== Small project videos (add a line to SMALL for each extra video in assets/) ===== */
-const vd=$(".vids");if(vd)vd.innerHTML=SMALL.map(([f,t,d])=>`<div><video controls preload="none" src="assets/${f}"></video><h3>${t}</h3><p>${d}</p></div>`).join("");
+/* ===== Small project videos (add a line to SMALL for each extra video in ) ===== */
+const vd=$(".vids");if(vd)vd.innerHTML=SMALL.map(([f,t,d])=>`<div><video controls preload="none" src="${f}"></video><h3>${t}</h3><p>${d}</p></div>`).join("");
 
 /* ===== Mobile action bar and scroll reveal ===== */
-document.body.insertAdjacentHTML("beforeend",`<nav class="mbar" aria-label="Quick actions"><a href="assets/Ranin-Fahmitha-Resume.pdf" download>Resume</a><a href="mailto:${EMAIL}">Email</a><a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></nav>`);
+document.body.insertAdjacentHTML("beforeend",`<nav class="mbar" aria-label="Quick actions"><a href="Ranin-Fahmitha-Resume.pdf" download>Resume</a><a href="mailto:${EMAIL}">Email</a><a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></nav>`);
 if(!reduce&&"IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
  $$(".sec,.cs,.fv article,.chartbox,.sim,.mt,.cta,.how div,.kp div").forEach(e=>{e.classList.add("rv");io.observe(e)})}
