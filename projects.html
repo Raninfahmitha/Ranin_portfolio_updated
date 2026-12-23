@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Ranin Fahmitha R</title>
+<meta name="description" content="Telecom churn prediction, recruitment analytics dashboard and weather prediction app by Ranin Fahmitha R.">
+<meta property="og:title" content="Projects | Ranin Fahmitha R">
+<meta property="og:description" content="Telecom churn prediction, recruitment analytics dashboard and weather prediction app by Ranin Fahmitha R.">
+<meta property="og:image" content="assets/profile.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A1230'/%3E%3Cpath d='M22 70V50M42 70V30M62 70V42M82 70V22' stroke='%23F2B33D' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.theme2||"dark"}catch(e){}</script>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap">
+<div class="page-head"><h1>Projects</h1><p class="lead">Two full case studies with demo recordings, then smaller builds.</p></div>
+<article class="cs" id="hirelens" style="--c:var(--violet)">
+<header><h2>HireLens: recruitment analytics platform</h2>
+<p>A relational hiring-analytics system that replaced a single-table dataset. It parses resumes, ranks candidates against vacancies by weighted skill match, and measures the funnel with KPIs defined once and reused in SQL, Pandas, the web app and Power BI.</p>
+<div class="tags"><span class="tag">Python</span><span class="tag">SQL (MySQL)</span><span class="tag">MongoDB</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Power BI (DAX)</span><span class="tag">Chart.js</span><span class="tag">pytest</span></div><div class="btns" style="margin:6px 0 4px"><a class="btn sm main" href="https://github.com/Raninfahmitha/Recruitment-Analytics" target="_blank" rel="noopener">View on GitHub</a></div></header>
+<video controls preload="metadata" playsinline poster="assets/hirelens-poster.jpg"><source src="assets/hirelens-demo.mp4" type="video/mp4"></video>
+<div class="cs-tabs" role="tablist" data-p="h">
+<button role="tab" aria-selected="true">Pipeline</button><button role="tab" aria-selected="false">Data model</button><button role="tab" aria-selected="false">KPIs &amp; DAX</button><button role="tab" aria-selected="false">Engineering</button></div>
+<div class="cs-panel on" data-p="h"><p>Raw data goes through a repeatable cleaning step before any chart is drawn.</p>
+<div class="steps"><div><b>1</b>Ingest a deliberately messy copy: 534 rows, mixed date formats, typos, duplicates.</div><div><b>2</b>Clean: 34 duplicates removed, 27 job-title variants mapped to 6, impossible values blanked, gaps imputed with the role median.</div><div><b>3</b>EDA and outlier flags using the 1.5×IQR rule, plotted with Matplotlib.</div><div><b>4</b>Export a star schema (fact, dimension and bridge tables) as CSVs for Power BI.</div></div></div>
+<div class="cs-panel" data-p="h"><ul><li>Ten normalised tables: users, candidates, jobs, applications, skills, two skill bridge tables, interviews, resume details and an <code>application_history</code> audit trail.</li><li>The history table exists to answer a funnel question a single status column cannot: a candidate who was shortlisted and later rejected must still count as shortlisted.</li><li>MongoDB stores the unstructured side: full resume text, parsed JSON and security audit events.</li><li>Power BI model: <code>fact_applications</code>, <code>fact_application_history</code>, <code>dim_candidate</code>, <code>dim_job</code>, <code>dim_skill</code>, <code>dim_date</code>.</li></ul></div>
+<div class="cs-panel" data-p="h"><ul><li>Shortlisting rate counts applications that <em>ever reached</em> Shortlisted, divided by all applications: 47.6%. Selection rate 15.8%. Average time to hire 21.5 days.</li><li>DAX measures include <code>Reached Stage</code> with <code>DISTINCTCOUNT</code>, <code>Stage Conversion</code> using <code>DIVIDE</code>, and median and P90 time to hire.</li><li>Candidate scoring: <code>suitability = 0.65 × skill match + 0.20 × experience fit + 0.15 × resume score</code>, with mandatory skills weighted double.</li><li>Segment views by role, source, demographics and skills demand in the Analytics tabs.</li></ul></div>
+<div class="cs-panel" data-p="h"><ul><li>Role-based access (admin and recruiter), PBKDF2 password hashing, CSRF protection, login lockout and idle timeout.</li><li>A workflow engine rejects skipped stages, so a candidate cannot jump from Applied to Selected.</li><li>Resume parser reads PDF and DOCX, extracts name, contact, education, experience and skills, and pre-fills the candidate form.</li><li>Tested honestly: a shortlist model scored a cross-validated ROC-AUC of about 0.5 on the synthetic data, so the app hides its predictions instead of shipping a misleading model. It re-enables itself above 0.60 on real outcomes.</li></ul></div>
+<div class="gal"><figure><img loading="lazy" src="assets/eda-trend.jpg" alt="Monthly applications trend chart"><figcaption>Monthly application trend: busiest month 57 applications, quietest 28.</figcaption></figure>
+<figure><img loading="lazy" src="assets/eda-skills.jpg" alt="Top skills chart"><figcaption>Skills demand: Statistics, Excel and Python lead with 253 to 236 candidates.</figcaption></figure></div>
+</article>
+
+<article class="cs" id="churn" style="--c:var(--coral)">
+<header><h2>Telecom customer churn predictor</h2>
+<p>A machine learning web app that scores the probability a telecom customer will leave and turns the score into retention actions. Built on 7,043 customers with a 26.5% churn rate.</p>
+<div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Random Forest</span><span class="tag">Logistic Regression</span><span class="tag">SQLite</span><span class="tag">Chart.js</span><span class="tag">ReportLab</span></div><div class="btns" style="margin:6px 0 4px"><a class="btn sm main" href="https://github.com/Raninfahmitha/Telecom_Customer_Churn_Analytics_Prediction" target="_blank" rel="noopener">View on GitHub</a></div></header>
+<video controls preload="metadata" playsinline poster="assets/telecom-poster.jpg"><source src="assets/telecom-churn.mp4" type="video/mp4"></video>
+<div class="cs-tabs" role="tablist" data-p="c">
+<button role="tab" aria-selected="true">Modelling</button><button role="tab" aria-selected="false">Findings</button><button role="tab" aria-selected="false">Product</button></div>
+<div class="cs-panel on" data-p="c"><ul><li>Cleaned <code>TotalCharges</code> (blank strings coerced to numeric, median imputed) and encoded contract type, internet service and partner status.</li><li>Features: tenure, monthly charges, contract, internet service, senior citizen flag, partner flag. 80/20 train-test split with a fixed random seed so results reproduce.</li><li>Compared Logistic Regression (80.6% accuracy) and Random Forest (76.5%), reading precision, recall, F1 and confusion matrices rather than accuracy alone.</li></ul></div>
+<div class="cs-panel" data-p="c"><ul><li>Random Forest feature importance ranks monthly charges first (about 50%), then tenure (30%) and contract type (10%).</li><li>With a 26.5% churn base rate, recall matters more than accuracy, so the confusion matrix is shown beside every prediction.</li></ul>
+<div class="gal" style="padding:14px 0 0"><figure><img loading="lazy" src="assets/churn-features.jpg" alt="Feature importance chart"><figcaption>Feature importance from the Random Forest.</figcaption></figure></div></div>
+<div class="cs-panel" data-p="c"><ul><li>Enter a customer profile and get a churn label, a probability and rule-based retention advice: discounts for high risk, long-term contract offers for month-to-month customers, welcome rewards for tenure under six months.</li><li>Prediction history is stored per user in SQLite and can be exported as a PDF.</li><li>Admin panel manages users and roles, resets passwords and shows who is online from login activity.</li></ul></div>
+</article><h2 style="margin-top:40px">More projects</h2><p class="lead">Filter by the tools I used.</p><div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+<div class="grid" id="projectGrid" aria-live="polite"></div>
+<details open><summary>More projects: small web apps</summary><div class="vids"></div></details>
+<div class="cta"><h2>Looking for a Data Analyst?</h2><p>I’m open to data analyst roles. Email is the quickest way to reach me.</p><div class="btns"><a class="btn main" href="contact.html">Get in touch</a><a class="btn" href="assets/Ranin-Fahmitha-Resume.pdf" download>Download resume</a></div></div>
+</main>
+<div id="site-footer"></div>
+<script src="js/main.js"></script>
+</body>
+</html>
